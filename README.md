@@ -94,7 +94,7 @@ The supplied screenshots have been reviewed and redacted for account names, IPs,
 
 ### Private VM and Storage endpoint connectivity
 
-![Storage private endpoint HTTPS connectivity result with account and IP values redacted](screenshots/storage-private-endpoint-connectivity-redacted.png)
+![Storage private endpoint TCP 443 connectivity result with account and IP values redacted](screenshots/storage-private-endpoint-connectivity-redacted.png)
 
 ### Blob data protection and lifecycle settings
 
