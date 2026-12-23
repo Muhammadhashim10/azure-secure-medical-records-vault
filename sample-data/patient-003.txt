@@ -1,0 +1,9 @@
+SYNTHETIC TEST DATA — NOT A REAL PERSON
+Record ID: SYNTH-003
+Name: Casey Demo
+Date of birth: 1992-11-30 (fictional)
+Encounter date: 2025-03-21
+Department: Outpatient
+Summary: Fictional follow-up encounter used to test versioning and audit queries.
+Allergies: Not assessed in this fictional example.
+Purpose: Demonstration only; not for clinical use or care decisions.

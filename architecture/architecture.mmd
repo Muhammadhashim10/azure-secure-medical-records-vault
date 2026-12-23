@@ -1,0 +1,28 @@
+flowchart LR
+    Admin["Administrator<br/>Microsoft Entra ID + MFA"] --> Bastion["Azure Bastion"]
+
+    subgraph Network["Azure Virtual Network"]
+        direction LR
+        Bastion -->|RDP over Bastion| VM["Private Windows VM<br/>No public IP"]
+        VM --> PE["Private endpoint subnet"]
+        DNS["Private DNS zones<br/>privatelink.blob.core.windows.net<br/>privatelink.vaultcore.azure.net"]
+        Bastion -.-> BSubnet["AzureBastionSubnet"]
+        VM -.-> VMSubnet["Workload subnet"]
+    end
+
+    PE --> StoragePE["Storage private endpoint"]
+    DNS -. "private name resolution" .-> StoragePE
+    StoragePE --> Storage["Storage Account / Blob"]
+    PE -. "optional, if deployed" .-> VaultPE["Key Vault private endpoint"]
+    DNS -. "private name resolution" .-> VaultPE
+    VaultPE --> Vault["Azure Key Vault"]
+
+    Identity["User-assigned managed identity"] -->|"assigned to Storage encryption"| Storage
+    Identity -->|"Key Vault Crypto Service Encryption User<br/>least-privilege key scope"| Vault
+    Vault -->|"customer-managed key"| Storage
+
+    Storage --> Protected["Blob containers<br/>versioning / soft delete / WORM"]
+    Protected --> Lifecycle["Lifecycle management<br/>Cool 30d / Archive 180d / delete 2555d"]
+    Defender["Microsoft Defender for Storage"] --> Storage
+    Storage -->|"diagnostic settings"| Logs["Log Analytics workspace"]
+    Vault -->|"diagnostic settings, if enabled"| Logs

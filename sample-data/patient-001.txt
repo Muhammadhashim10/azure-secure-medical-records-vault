@@ -1,0 +1,9 @@
+SYNTHETIC TEST DATA — NOT A REAL PERSON
+Record ID: SYNTH-001
+Name: Avery Example
+Date of birth: 1980-01-01 (fictional)
+Encounter date: 2025-01-15
+Department: General practice
+Summary: Routine preventive-care visit; no clinical recommendation is represented.
+Allergies: Example value only — not a clinical record.
+Purpose: Demonstration of synthetic text storage and access-control testing.

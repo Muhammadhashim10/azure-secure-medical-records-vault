@@ -1,0 +1,9 @@
+SYNTHETIC TEST DATA — NOT A REAL PERSON
+Record ID: SYNTH-002
+Name: Jordan Sample
+Date of birth: 1975-06-15 (fictional)
+Encounter date: 2025-02-03
+Department: Imaging
+Summary: Placeholder summary for a fictional imaging encounter.
+Allergies: None recorded in this fictional example.
+Purpose: Demonstration of synthetic text storage and lifecycle testing.

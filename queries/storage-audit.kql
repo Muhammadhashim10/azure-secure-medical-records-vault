@@ -1,0 +1,39 @@
+// Storage data-plane queries for a Log Analytics workspace using resource-specific
+// StorageBlobLogs. Configure Storage diagnostic settings first. Results are not
+// evidence until run against the intended workspace and time range.
+
+// 1. Storage activity: recent operations, identity, status, and caller address.
+StorageBlobLogs
+| where TimeGenerated >= ago(7d)
+| project TimeGenerated, AccountName, OperationName, AuthenticationType,
+          StatusCode, StatusText, CallerIpAddress, RequesterObjectId,
+          Uri, DurationMs, UserAgentHeader
+| order by TimeGenerated desc
+
+// 2. OAuth-authenticated requests. Confirm AuthenticationType values in the
+// destination table before relying on this filter.
+StorageBlobLogs
+| where TimeGenerated >= ago(7d)
+| where AuthenticationType =~ "OAuth"
+| summarize RequestCount = count(),
+            FailedRequests = countif(toint(StatusCode) >= 400),
+            Operations = make_set(OperationName, 20)
+  by bin(TimeGenerated, 1h), AccountName, RequesterObjectId
+| order by TimeGenerated desc
+
+// 3. Failed requests (HTTP 4xx/5xx). Investigate expected authorization denials
+// separately from service errors; avoid publishing object names or caller IPs.
+StorageBlobLogs
+| where TimeGenerated >= ago(7d)
+| where toint(StatusCode) >= 400
+| project TimeGenerated, AccountName, OperationName, AuthenticationType,
+          StatusCode, StatusText, RequesterObjectId, CallerIpAddress, Uri
+| order by TimeGenerated desc
+
+// 4. Activity visualisation: request volume and failures by operation.
+StorageBlobLogs
+| where TimeGenerated >= ago(7d)
+| summarize Requests = count(),
+            Failures = countif(toint(StatusCode) >= 400)
+  by bin(TimeGenerated, 1h), OperationName
+| render timechart

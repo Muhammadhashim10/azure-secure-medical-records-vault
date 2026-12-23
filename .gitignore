@@ -1,0 +1,37 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.secret
+*.secrets
+*.pfx
+*.p12
+*.pem
+*.key
+*.ppk
+id_rsa
+id_ed25519
+
+# Local Azure / infrastructure state
+.azure/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+
+# Local logs and generated reports
+*.log
+*.tmp
+
+# Unredacted source screenshots retained locally for reference
+screenshots/Screenshot *.png
