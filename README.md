@@ -86,29 +86,71 @@ This is the recommended order, not evidence of completed deployment. Full instru
 
 ## Validation results and evidence
 
-No live Azure evidence was supplied. Therefore, this repository records **no passed deployment or security-control test**. The [validation table](documentation/validation-results.md) labels each check as “Not verified” and lists the evidence required to change that status. Do not report a result as passed until the corresponding output or redacted Azure configuration evidence is captured.
+The project includes redacted, point-in-time Azure screenshots. They support only the observations described below and in the [validation table](documentation/validation-results.md); they are not a fresh deployment assessment and do not establish complete configuration or continuing state. Other checks remain **Not verified**. Do not treat a screenshot of one operation as proof that every related security control is configured correctly.
 
 ## Project screenshots
 
-The supplied screenshots have been reviewed and redacted for account names, IPs, Azure identifiers, and user/account information. Original unredacted source screenshots remain local and are excluded from Git. These images are evidence of the specific visible observations only; see the [validation register](documentation/validation-results.md).
+All ten supplied project screenshots are included as PNGs. Personal account details, resource/account identifiers, IP addresses, hostnames, and request identifiers have been masked where present. Original timestamp-named source images remain local and are excluded from Git. The records shown are synthetic test objects; no record contents or real patient data are included.
 
-### Private VM and Storage endpoint connectivity
+### 01 — VM IP configuration
 
-![Storage private endpoint TCP 443 connectivity result with account and IP values redacted](screenshots/storage-private-endpoint-connectivity-redacted.png)
+![Windows VM IP configuration with account name, host suffix, and addresses redacted](screenshots/01-vm-ip-configuration.png)
 
-### Blob data protection and lifecycle settings
+The screenshot shows the Windows VM's interface configuration command. Host/user identifiers and network values are redacted; it does not by itself prove the VM NIC has no public IP.
 
-![Azure portal lifecycle thresholds for Cool, Archive, and deletion](screenshots/blob-lifecycle-thresholds.png)
+### 02 — Public access denied
 
-![Blob immutability policy blocked a deletion attempt](screenshots/blob-immutability-delete-denied-redacted.png)
+![Azure Storage public-network request denied with HTTP 403 and identifiers redacted](screenshots/02-public-access-denied.png)
 
-![Blob current and previous version list](screenshots/blob-version-history.png)
+The Azure error reports a 403 and indicates the Storage account network settings may block public access. Session, resource, request, and client-IP values are masked. This is evidence of that denied request, not a complete review of Storage firewall configuration.
 
-### Log Analytics activity evidence
+### 03 — Private endpoint connectivity
 
-![Storage OAuth activity query results with account identifiers and client IPs redacted](screenshots/storage-oauth-activity-redacted.png)
+![TCP connectivity test to a private Storage endpoint with host and IP values redacted](screenshots/03-private-endpoint-connectivity.png)
 
-![Storage activity chart with workspace name redacted](screenshots/storage-activity-chart-redacted.png)
+The captured `Test-NetConnection` result shows TCP 443 succeeded. The endpoint name and addresses are masked; this does not test TLS, authentication, or Blob data authorization.
+
+### 04 — Medical records upload
+
+![Azure Blob container listing three synthetic medical record objects with account identifiers redacted](screenshots/04-medical-records-upload.png)
+
+The container listing shows three synthetic record objects. The image demonstrates that objects were present in the container at capture time; it does not show their contents or prove a particular upload workflow.
+
+### 05 — Immutability deletion blocked
+
+![Azure Storage reports deletion blocked by an immutability policy; identifiers redacted](screenshots/05-immutability-deletion-blocked.png)
+
+The portal error says the attempted deletion was not permitted because the blob was immutable due to a policy. Request and account details are masked. Policy duration, lock state, and broader scope are not visible here.
+
+### 06 — Lifecycle management
+
+![Lifecycle management thresholds for Cool, Archive, and deletion](screenshots/06-lifecycle-management.png)
+
+The portal screenshot displays base-blob actions at 30 days (Cool), 180 days (Archive), and 2555 days (delete). The policy file is reconstructed; this screenshot does not establish that lifecycle execution has occurred.
+
+### 07 — Blob recovery
+
+![Blob list showing a previous version alongside current versions](screenshots/07-blob-recovery.png)
+
+The list includes a previous version, which is useful for recovery. No restore operation is shown, so recovery success is not claimed.
+
+### 08 — Blob versioning
+
+![Blob details page showing the Versions tab with identifiers redacted](screenshots/08-blob-versioning.png)
+
+The portal's Versions view is shown for a synthetic blob. Account identifiers are masked. This is a configuration/use observation, not a test that a previous version was restored.
+
+### 09 — OAuth audit logs
+
+![Log Analytics StorageBlobLogs OAuth query results with workspace and caller identifiers redacted](screenshots/09-oauth-audit-logs.png)
+
+The captured query results show OAuth-authenticated Storage operations and status codes. Workspace name, requester object ID, and caller addresses are masked; the screenshot does not independently establish diagnostic-setting scope or ongoing log ingestion.
+
+### 10 — Storage activity chart
+
+![Log Analytics chart summarizing Storage Blob operations with workspace name redacted](screenshots/10-storage-activity-chart.png)
+
+The chart visualizes Storage Blob operation counts from the displayed query. It is a point-in-time query result, not an alerting or monitoring-availability test.
 
 ## Troubleshooting
 
@@ -132,7 +174,7 @@ The three files under [sample-data/](sample-data/) contain **fictional synthetic
 - [Managed identity role assignment script](scripts/assign-managed-identity.sh)
 - [Private DNS and HTTPS connectivity check](scripts/verify-connectivity.ps1)
 
-**Full project report (PDF):** Not supplied or found in the workspace. Provide the original report to add it to `documentation/` and link it here; no report is represented by this repository.
+**Full project report (PDF):** A project report PDF was found in Downloads, but it is not included in this screenshot update because it has not been reviewed and redacted for public release. Add a reviewed copy under `documentation/` before linking it here.
 
 ## Skills demonstrated
 
